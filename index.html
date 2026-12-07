@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12051f">
+<meta name="description" content="ZBN HUB — مركز التطبيقات والألعاب والشروحات التقنية.">
+<title>ZBN HUB</title>
+<link rel="icon" href="assets/zbn-logo.jpg">
+<style>
+:root{--bg:#0c0712;--panel:#171020;--panel2:#21132d;--line:#3c2450;--purple:#8b35d1;--violet:#b45cff;--pink:#e879f9;--text:#fff;--muted:#c3b4d0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+button,input{font:inherit}a{color:inherit;text-decoration:none}
+.topbar{height:68px;position:sticky;top:0;z-index:20;background:#100819f2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950;font-size:21px}.brand img{width:43px;height:43px;object-fit:cover;border-radius:12px;border:1px solid var(--violet)}
+.menuBtn{border:1px solid var(--line);background:#21132e;color:#fff;border-radius:10px;padding:9px 13px;font-size:20px;cursor:pointer}
+.layout{display:flex;min-height:calc(100vh - 68px)}
+.sidebar{width:255px;flex-shrink:0;background:#120b1a;border-left:1px solid var(--line);padding:18px 13px;position:sticky;top:68px;height:calc(100vh - 68px);overflow:auto}
+.sideTitle{font-size:12px;color:#a991bb;padding:9px 12px 7px}
+.navitem{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:#e9dff1;text-align:right;padding:12px;border-radius:10px;cursor:pointer;font-size:14px;margin:2px 0}
+.navitem:hover,.navitem.active{background:linear-gradient(90deg,#381753,#241132);color:white}
+.navitem .ic{width:23px;text-align:center;font-size:17px}
+.subnav{padding-right:34px}.subnav .navitem{font-size:13px;color:#cbb8dc;padding:9px 10px}
+.main{min-width:0;flex:1;padding:24px clamp(15px,3vw,34px) 45px;max-width:1250px;margin:auto}
+.page{display:none;animation:fade .2s ease}.page.active{display:block}@keyframes fade{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:15px 0 24px}
+.heroLogo{width:116px;height:116px;object-fit:cover;border-radius:25px;border:2px solid var(--violet);box-shadow:0 0 35px #9b4bdd55}
+h1{font-size:clamp(28px,5vw,42px);margin:14px 0 8px}.hero p{color:var(--muted);line-height:1.8;margin:0}
+.searchWrap{max-width:540px;margin:20px auto 25px}.search{width:100%;background:#1a1024;border:1px solid #53346b;border-radius:13px;padding:13px 15px;color:white;outline:none}.search:focus{border-color:var(--violet);box-shadow:0 0 0 3px #a855f722}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 14px}.sectionHead h2{font-size:23px;margin:0}.sectionHead p{color:var(--muted);font-size:13px;margin:5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:linear-gradient(145deg,#21142e,#160e1e);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 8px 22px #0003}
+.cardTop{display:flex;align-items:center;gap:12px}.appIcon{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#512276,#28123d);font-size:27px;flex-shrink:0}
+.card h3{margin:0;font-size:17px}.smallTag{display:inline-block;margin-top:5px;color:#e4c5ff;background:#3a2050;border-radius:30px;padding:3px 9px;font-size:11px}
+.card p{color:var(--muted);font-size:13px;line-height:1.8;min-height:44px;margin:13px 0}
+.btn{border:1px solid #a75be0;background:linear-gradient(120deg,#7624b4,#9b39d0);color:white;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn.secondary{background:#251432;border-color:#5a3972;color:#f0e5fa}
+.btn.full{width:100%}
+.homeTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.tile{border:1px solid var(--line);border-radius:17px;background:linear-gradient(135deg,#28143a,#160e20);padding:19px;cursor:pointer;text-align:center;transition:.2s}
+.tile:hover{border-color:var(--violet);transform:translateY(-2px)}
+.tile .big{font-size:34px}.tile h3{margin:9px 0 4px}.tile p{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 13px}
+.breadcrumb{color:#bba8ca;font-size:13px;margin:0 0 15px}.info{border:1px solid #654083;background:#1d1129;border-radius:14px;padding:15px;color:#e5d5f0;line-height:1.8;margin-top:22px;font-size:13px}
+.empty{display:none;color:var(--muted);text-align:center;padding:25px}
+footer{border-top:1px solid var(--line);margin-top:35px;padding:20px 0;text-align:center;color:#a995b9;font-size:12px}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:30}.overlay.show{display:block}
+.modal{position:fixed;z-index:31;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 30px));background:#1b1027;border:1px solid #75459a;border-radius:18px;padding:22px;display:none;box-shadow:0 20px 70px #000a}.modal.show{display:block}.modal h3{margin:0 0 8px}.modal p{color:var(--muted);line-height:1.8;font-size:14px}.close{float:left;border:0;background:#382047;color:white;border-radius:9px;padding:5px 10px;cursor:pointer}
+@media(max-width:800px){.sidebar{position:fixed;z-index:25;right:0;top:68px;height:calc(100vh - 68px);transform:translateX(105%);transition:.22s;box-shadow:-10px 0 35px #0008}.sidebar.open{transform:translateX(0)}.layout{display:block}.main{padding-top:18px}}
+@media(max-width:540px){.grid,.homeTiles{grid-template-columns:1fr}.heroLogo{width:100px;height:100px}.sectionHead{align-items:start;flex-direction:column}.card p{min-height:0}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <button class="menuBtn" id="menuBtn" aria-label="القائمة">☰</button>
+ <a class="brand" href="#" data-page="home"><img src="assets/zbn-logo.jpg" alt="ZBN HUB"><span>ZBN HUB</span></a>
+ <span style="font-size:12px;color:#c5a9dc">بوابتك التقنية</span>
+</header>
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="sideTitle">القائمة الرئيسية</div>
+ <button class="navitem active" data-page="home"><span class="ic">⌂</span> الصفحة الرئيسية</button>
+ <div class="sideTitle">التطبيقات والأقسام</div>
+ <button class="navitem" data-page="iphone"><span class="ic">📱</span> ايفون</button>
+ <div class="subnav"><button class="navitem" data-page="ios-apps">تطبيقات iPhone</button><button class="navitem" data-page="ios-games">الألعاب الرسمية</button></div>
+ <button class="navitem" data-page="android"><span class="ic">🤖</span> اندرويد</button>
+ <div class="subnav"><button class="navitem" data-page="android-apps">تطبيقات Android</button><button class="navitem" data-page="android-games">الألعاب الرسمية</button></div>
+ <button class="navitem" data-page="pc"><span class="ic">💻</span> بي سي</button>
+ <div class="subnav"><button class="navitem" data-page="pc-apps">برامج الكمبيوتر</button><button class="navitem" data-page="pc-games">الألعاب الرسمية</button></div>
+ <div class="sideTitle">المساعدة</div>
+ <button class="navitem" data-page="guides"><span class="ic">📘</span> الشروحات</button>
+ <button class="navitem" data-page="store"><span class="ic">🛍️</span> المتجر</button>
+ <button class="navitem" data-page="support"><span class="ic">💬</span> الدعم الفني</button>
+</aside>
+<main class="main">
+<section class="page active" id="home">
+ <div class="hero"><img class="heroLogo" src="assets/zbn-logo.jpg" alt="شعار ZBN HUB"><h1>مرحباً بكم في <span style="color:#d49aff">ZBN HUB</span></h1><p>منصتك للتطبيقات والألعاب والشروحات التقنية في مكان واحد.</p>
+ <div class="searchWrap"><input class="search" id="search" placeholder="ابحث عن قسم أو تطبيق..." type="search"></div></div>
+ <div class="sectionHead"><div><h2>الأقسام الرئيسية</h2><p>اختر جهازك للانتقال إلى المحتوى المناسب.</p></div></div>
+ <div class="homeTiles">
+  <div class="tile" data-go="iphone"><div class="big">📱</div><h3>تطبيقات iOS</h3><p>تطبيقات وشروحات مخصصة لأجهزة iPhone.</p><button class="btn">انقر للدخول</button></div>
+  <div class="tile" data-go="android"><div class="big">🤖</div><h3>تطبيقات Android</h3><p>تطبيقات وألعاب ومصادر موثوقة لأندرويد.</p><button class="btn">انقر للدخول</button></div>
+  <div class="tile" data-go="pc"><div class="big">💻</div><h3>برامج PC</h3><p>برامج وأدوات مفيدة للكمبيوتر.</p><button class="btn">انقر للدخول</button></div>
+  <div class="tile" data-go="store"><div class="big">🛍️</div><h3>المتجر</h3><p>صفحة الخدمات والمحتوى الرقمي.</p><button class="btn">انقر للدخول</button></div>
+ </div>
+ <div class="info">تجد هنا روابط المصادر الرسمية وشروحات الاستخدام الآمن. يتم إضافة المحتوى بعد التحقق من مصدره.</div>
+</section>
+<section class="page" id="iphone"><div class="breadcrumb">الرئيسية / iPhone</div><div class="hero"><h1>تطبيقات iPhone</h1><p>تطبيقات وألعاب متوافقة مع أجهزة آبل من مصادرها الرسمية.</p></div><div class="grid">
+ <article class="card" data-search="ios apps iphone"><div class="cardTop"><div class="appIcon">📲</div><div><h3>تطبيقات iOS</h3><span class="smallTag">iPhone</span></div></div><p>دليل للتطبيقات المفيدة وإرشادات الاستخدام.</p><button class="btn full" data-info="تطبيقات iOS">عرض التفاصيل</button></article>
+ <article class="card" data-search="games apple iphone"><div class="cardTop"><div class="appIcon">🎮</div><div><h3>الألعاب الرسمية</h3><span class="smallTag">Games</span></div></div><p>تعرف على الألعاب وطرق الوصول إليها من المتجر الرسمي.</p><button class="btn full" data-info="الألعاب الرسمية للآيفون">عرض التفاصيل</button></article>
+ </div></section>
+<section class="page" id="android"><div class="breadcrumb">الرئيسية / Android</div><div class="hero"><h1>تطبيقات Android</h1><p>تطبيقات وألعاب للأندرويد مع التركيز على المصادر الموثوقة.</p></div><div class="grid">
+ <article class="card"><div class="cardTop"><div class="appIcon">🤖</div><div><h3>تطبيقات Android</h3><span class="smallTag">Android</span></div></div><p>قائمة تطبيقات مفيدة وشروحات تثبيت من المتاجر الرسمية.</p><button class="btn full" data-info="تطبيقات Android">عرض التفاصيل</button></article>
+ <article class="card"><div class="cardTop"><div class="appIcon">🕹️</div><div><h3>الألعاب الرسمية</h3><span class="smallTag">Games</span></div></div><p>معلومات عن الألعاب وطرق الحصول عليها بأمان.</p><button class="btn full" data-info="الألعاب الرسمية للأندرويد">عرض التفاصيل</button></article>
+ </div></section>
+<section class="page" id="pc"><div class="breadcrumb">الرئيسية / PC</div><div class="hero"><h1>برامج الكمبيوتر</h1><p>برامج وأدوات للكمبيوتر من مواقع المطورين الرسمية.</p></div><div class="grid">
+ <article class="card"><div class="cardTop"><div class="appIcon">💻</div><div><h3>برامج Windows</h3><span class="smallTag">PC</span></div></div><p>أدوات إنتاجية وبرامج أساسية للكمبيوتر.</p><button class="btn full" data-info="برامج Windows">عرض التفاصيل</button></article>
+ <article class="card"><div class="cardTop"><div class="appIcon">🎮</div><div><h3>الألعاب الرسمية</h3><span class="smallTag">Games</span></div></div><p>معلومات وروابط المتاجر الرسمية للألعاب.</p><button class="btn full" data-info="ألعاب الكمبيوتر">عرض التفاصيل</button></article>
+ </div></section>
+<section class="page" id="ios-apps"><div class="breadcrumb">الرئيسية / iPhone / التطبيقات</div><div class="hero"><h1>تطبيقات iPhone</h1><p>سيتم عرض التطبيقات وروابط App Store الرسمية هنا.</p></div><div class="info">لم تتم إضافة روابط بعد. أضف أسماء التطبيقات التي تريد عرضها وروابطها الرسمية.</div></section>
+<section class="page" id="ios-games"><div class="breadcrumb">الرئيسية / iPhone / الألعاب</div><div class="hero"><h1>ألعاب iPhone</h1><p>ألعاب من App Store ومعلومات عنها.</p></div><div class="info">ستضاف بطاقات الألعاب وروابط المتجر الرسمي هنا.</div></section>
+<section class="page" id="android-apps"><div class="breadcrumb">الرئيسية / Android / التطبيقات</div><div class="hero"><h1>تطبيقات Android</h1><p>تطبيقات من Google Play أو مواقع المطورين الرسمية.</p></div><div class="info">ستضاف التطبيقات وروابطها الرسمية هنا.</div></section>
+<section class="page" id="android-games"><div class="breadcrumb">الرئيسية / Android / الألعاب</div><div class="hero"><h1>ألعاب Android</h1><p>ألعاب ومعلومات وروابط مصادر موثوقة.</p></div><div class="info">ستضاف بطاقات الألعاب هنا.</div></section>
+<section class="page" id="pc-apps"><div class="breadcrumb">الرئيسية / PC / البرامج</div><div class="hero"><h1>برامج الكمبيوتر</h1><p>برامج وروابط مواقع المطورين الرسمية.</p></div><div class="info">ستضاف البرامج وروابطها الرسمية هنا.</div></section>
+<section class="page" id="pc-games"><div class="breadcrumb">الرئيسية / PC / الألعاب</div><div class="hero"><h1>ألعاب الكمبيوتر</h1><p>معلومات وروابط المتاجر الرسمية للألعاب.</p></div><div class="info">ستضاف بطاقات الألعاب هنا.</div></section>
+<section class="page" id="guides"><div class="breadcrumb">الرئيسية / الشروحات</div><div class="hero"><h1>الشروحات</h1><p>دروس مبسطة لإعداد الأجهزة واستخدام التطبيقات بأمان.</p></div><div class="grid"><article class="card"><div class="cardTop"><div class="appIcon">🔐</div><div><h3>الأمان الرقمي</h3><span class="smallTag">دليل</span></div></div><p>نصائح لحماية حساباتك وبياناتك.</p><button class="btn full" data-info="الأمان الرقمي">قريباً</button></article><article class="card"><div class="cardTop"><div class="appIcon">⚙️</div><div><h3>إعداد الأجهزة</h3><span class="smallTag">دليل</span></div></div><p>خطوات مبسطة لإعداد هاتفك وحاسوبك.</p><button class="btn full" data-info="إعداد الأجهزة">قريباً</button></article></div></section>
+<section class="page" id="store"><div class="breadcrumb">الرئيسية / المتجر</div><div class="hero"><h1>متجر ZBN HUB</h1><p>صفحة تعريفية بالخدمات والمحتوى الرقمي.</p></div><div class="info">قريباً: سيتم عرض تفاصيل الخدمات المتاحة هنا. لا توجد عمليات دفع أو اشتراكات مفعّلة في هذه النسخة.</div></section>
+<section class="page" id="support"><div class="breadcrumb">الرئيسية / الدعم الفني</div><div class="hero"><h1>الدعم الفني</h1><p>تحتاج مساعدة بخصوص الموقع؟ اكتب لنا عبر قناة الدعم الرسمية عند إضافتها.</p></div><div class="info">لم تتم إضافة رابط تواصل بعد. يمكن إضافة رابط سيرفر المجتمع أو بريد الدعم لاحقاً.</div></section>
+<footer>جميع الحقوق محفوظة © 2026 ZBN HUB</footer>
+</main>
+</div>
+<div class="overlay" id="modalOverlay"></div><div class="modal" id="modal"><button class="close" id="close">إغلاق ×</button><h3 id="modalTitle">تفاصيل</h3><p id="modalText">سيتم إضافة التفاصيل لاحقاً.</p></div>
+<script>
+const pages=[...document.querySelectorAll('.page')],navItems=[...document.querySelectorAll('.navitem')],sidebar=document.getElementById('sidebar'),overlay=document.getElementById('overlay');
+function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));navItems.forEach(b=>b.classList.toggle('active',b.dataset.page===id));sidebar.classList.remove('open');overlay.classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});}
+navItems.forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+document.querySelectorAll('.brand').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();go('home')}));
+document.getElementById('menuBtn').onclick=()=>{sidebar.classList.toggle('open');overlay.classList.toggle('show')};
+overlay.onclick=()=>{sidebar.classList.remove('open');overlay.classList.remove('show');closeModal()};
+const modal=document.getElementById('modal'),modalOverlay=document.getElementById('modalOverlay');
+function closeModal(){modal.classList.remove('show');modalOverlay.classList.remove('show')}
+document.querySelectorAll('[data-info]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('modalTitle').textContent=b.dataset.info;document.getElementById('modalText').textContent='سيتم إضافة التفاصيل والروابط الرسمية لهذا القسم بعد تجهيز المحتوى.';modal.classList.add('show');modalOverlay.classList.add('show')}));
+document.getElementById('close').onclick=closeModal;modalOverlay.onclick=closeModal;
+document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.trim().toLowerCase();if(!q)return;let found=[...document.querySelectorAll('[data-search]')].find(c=>c.dataset.search.toLowerCase().includes(q));if(found){go(found.closest('.page').id)}});
+</script>
+</body></html>
